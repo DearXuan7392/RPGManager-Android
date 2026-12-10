@@ -58,6 +58,8 @@ for ABI in "${ABIS[@]}"; do
 
   cp "$NODEMOBILE_DIR/bin/$ABI/libnode.so" "$OUT/libnode.so"
   "$STRIP" --strip-unneeded "$OUT/libnode.so" || echo "  (strip 失败，保留原文件)"
+  # nodejs-mobile 预编译包是 4KB 对齐，重排 LOAD 段到 16KB（Android 15+ 页大小要求）
+  python "$ROOT/tools/realign-16k.py" "$OUT/libnode.so"
 
   cp "$TOOLCHAIN/sysroot/usr/lib/$(triple "$ABI")/libc++_shared.so" "$OUT/libc++_shared.so"
 
