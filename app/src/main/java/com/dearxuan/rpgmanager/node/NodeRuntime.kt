@@ -32,7 +32,7 @@ object NodeRuntime {
     private const val READY_TIMEOUT_MS = 25_000L
     private const val ASSET_DIR = "nodehost"
     // nodehost 脚本内容变化后 +1，确保老解包目录被替换（作弊载荷已改从 Core 读取）
-    private const val ASSET_STAMP_VERSION = 4
+    private const val ASSET_STAMP_VERSION = 5
 
     @Volatile private var threadStarted = false
     @Volatile private var port = 0
